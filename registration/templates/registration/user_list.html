@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>User List</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding:30px; background:#f5f7fb; }
+    .container { max-width:1000px; margin:0 auto; background:white; padding:20px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+    table { width:100%; border-collapse:collapse; margin-top:12px; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid #eee; }
+    th { background:#f7fafc; }
+    .top { display:flex; justify-content:space-between; align-items:center; }
+    a.button { background:#2b6cb0; color:white; padding:8px 12px; border-radius:6px; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top">
+      <h2>User List</h2>
+      <div>
+        <span>{{ request.user.get_full_name|default:request.user.username }}</span>
+        &nbsp;|&nbsp;
+        <a class="button" href="{% url 'logout' %}">Logout</a>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>First name</th>
+          <th>Last name</th>
+          <th>Email</th>
+          <th>Gender</th>
+          <th>Date Registered</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ u.first_name }}</td>
+          <td>{{ u.last_name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.get_gender_display }}</td>
+          <td>{{ u.date_registered|date:"Y-m-d H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No users found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
